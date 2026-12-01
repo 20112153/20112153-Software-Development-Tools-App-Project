@@ -41,7 +41,7 @@ def verify_launch(command, label):
     if data.exists():
         raise AssertionError("Run from a fresh checkout: refusing to touch existing data.")
     try:
-        output = run(command, ROOT, ["1", "1", "Gradle Launch", "0", "0"])
+        output = run(command, ROOT, ["2", "1", "1", "Gradle Launch", "0", "0"])
         expect(output, "Member #1 added.", "Data saved.")
         assert snapshot(ROOT)["members"] == [{"id": 1, "name": "Gradle Launch"}]
     finally:
@@ -66,7 +66,7 @@ def verify_app():
     with tempfile.TemporaryDirectory(prefix="gym-console-") as directory:
         folder = Path(directory)
         output = run([LAUNCHER], folder, [
-            "x",
+            "2", "x",
             "1", "2", "1", " ", "1", "Alice", "1", "Bob", "1", "Charlie",
             "3", "3", "Carol", "4", "3", "n", "3", "abc", "2", "0",
             "2", "2", "1", "Invalid", "0", "1", "Yoga", "1",
@@ -132,10 +132,45 @@ def verify_app():
     with tempfile.TemporaryDirectory(prefix="gym-save-error-") as directory:
         folder = Path(directory)
         (folder / "data").write_text("not a directory")
-        output = run([LAUNCHER], folder, ["0"])
+        output = run([LAUNCHER], folder, ["2", "0"])
         expect(output, "Could not save data:")
         assert (folder / "data").read_text() == "not a directory"
         print("PASS: unwritable save path is handled without crashing.")
+
+
+def verify_demo():
+    with tempfile.TemporaryDirectory(prefix="gym-demo-") as directory:
+        folder = Path(directory)
+        output = run([LAUNCHER], folder, [
+            "invalid", "1", "6", "1", "ROWAN", "2", "ing",
+            "3", "4", "5", "0", "3", "1", "8", "1", "1", "1", "1",
+            "4", "8", "2", "5", "4", "1", "4", "1", "4", "1", "4", "5",
+            "0", "0"
+        ])
+        expect(output, "Invalid option. Please choose 1, 2 or 0.",
+               "Demonstration data loaded: 8 members, 5 classes, 15 bookings.",
+               "#1: Alex Rowan", "#3: Cara Rowan", "#3: Boxing", "#5: Strength Training",
+               "#5: Strength Training (6 free)", "#1: Yoga - 4/4 booked, 0 free",
+               "#5: Strength Training - 0/6 booked, 6 free", "#8: Holly Byrne - 0 bookings",
+               "Class is full.", "Member is already booked into this class.",
+               "Original booking not found.", "Member already has a booking in the new class.",
+               "Booking moved to the new class.", "Data saved.")
+        state = snapshot(folder)
+        assert len(state["members"]) == 8 and len(state["classes"]) == 5
+        assert len(state["bookings"]) == 15
+        assert (1, 4) not in links(state) and (1, 5) in links(state)
+        output = run([LAUNCHER], folder, ["6", "4", "0", "0"])
+        expect(output, "Saved data loaded.", "#5: Strength Training - 1/6 booked, 5 free")
+        assert "Choose how to start" not in output
+        assert snapshot(folder) == state
+        print("PASS: demonstration data, searches, reports, booking rules and restart.")
+
+    with tempfile.TemporaryDirectory(prefix="gym-demo-cancel-") as directory:
+        folder = Path(directory)
+        output = run([LAUNCHER], folder, ["0"])
+        expect(output, "Choose how to start")
+        assert not (folder / "data/gym-data.json").exists()
+        print("PASS: cancelling first-run setup does not create a save.")
 
 
 if __name__ == "__main__":
@@ -145,4 +180,5 @@ if __name__ == "__main__":
         verify_gradle_launch()
         verify_easy_launcher()
         verify_app()
+        verify_demo()
         print("ALL REAL CONSOLE CHECKS PASSED")

@@ -27,6 +27,7 @@ class FullWorkflowTest {
         val file = folder.resolve("gym.json")
         val first = GymService()
         val session = listOf(
+            "2",                      // Start empty
             "1",                      // Members menu
             "1", "Alex",             // Add first member
             "1", "Sam",              // Add second member
