@@ -27,6 +27,11 @@ application {
     mainClass.set("MainKt")
 }
 
+// The normal console launch must receive keyboard input, not immediate EOF.
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }
