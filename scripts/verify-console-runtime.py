@@ -43,6 +43,8 @@ def verify_launch(command, label):
     try:
         output = run(command, ROOT, ["2", "1", "1", "Gradle Launch", "0", "0"])
         expect(output, "Member #1 added.", "Data saved.")
+        if label == "Platform launcher":
+            expect(output, "Preparing Gym Class Manager", "Starting Gym Class Manager")
         assert snapshot(ROOT)["members"] == [{"id": 1, "name": "Gradle Launch"}]
     finally:
         if data.is_dir():
