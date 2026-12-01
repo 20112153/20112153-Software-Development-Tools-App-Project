@@ -1,4 +1,4 @@
-# Changelog — actual development milestones
+# Changelog
 
 Version tags point to merged commits, not arbitrary source copies. The assignment's required issue / PR history is retained in GitHub.
 
@@ -26,15 +26,15 @@ Case-insensitive searching, available-space filtering and class/member booking s
 
 Generated official Gradle wrapper; checked-in quality tasks and coverage gate; regression testing and persistence safeguards.
 
-## v1.0.0 — Documentation and submission-ready code
-**Issue:** #13 · **PR:** linked from issue
+## v1.0.0 — Final application
+**Commit:** `3ad1089ea3bf786858b0c7a3e6647c460ce653ae`  
+**PRs:** #14–#44
 
-Full README, rubric review, AI-use record and submission checklist. Version `v1.0.0` should be tagged only after the final merged `main` code and tests are verified.
+Completed demonstration data, contextual console navigation, strict JSON validation, extended regression tests and the self-contained Windows distribution. All five milestone releases were published on 1 December 2026; earlier versions are retrospective tags of genuine merged milestones.
 
-**Note:** Tag the historical merged milestone commits retrospectively using the instructions below; do not imply that these tags existed when the work was first merged.
+## v1.0.1 — File cleanup
+**Issue:** #45 · **PR:** #46
 
-## GitHub tag and Release publication — manual action required
+Remove redundant supporting documents, refresh running instructions and update the project version. Application behaviour and test requirements are unchanged.
 
-**Not yet published through this connection.** Workflow attempts failed: GitHub Release API returned HTTP 403 (run #43717605822); annotated Git tag push was rejected because the installed GitHub App lacks `workflows` permission (run #43718022229). These are authorization restrictions, not app test failures.
-
-The repository owner should create the four historical tags at the exact merge commits above, then `v1.0.0` at the latest verified `main` commit, using [docs/RELEASE_MANUAL.md](docs/RELEASE_MANUAL.md). Publish GitHub Releases from those tags with the milestone notes above.
+[Published releases](https://github.com/20112153/20112153-Software-Development-Tools-App-Project/releases)
