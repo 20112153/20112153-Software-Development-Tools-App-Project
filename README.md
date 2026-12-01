@@ -4,7 +4,7 @@ A Kotlin console application for managing gym members, classes and bookings, dev
 
 ## Running the application
 
-**Windows x64 (recommended):** Download the `windows-portable-app` artifact from the latest successful [main GitHub Actions build](https://github.com/20112153/20112153-Software-Development-Tools-App-Project/actions/workflows/gradle.yml?query=branch%3Amain). Extract the artifact and then the contained `gym-class-manager-windows-x64.zip` completely into a writable folder. Double-click `start-app.bat` inside `Gym-Class-Manager`. Java 21 is bundled; no Java installation, Gradle or internet is required to run this edition.
+**Windows x64 (recommended):** Download `gym-class-manager-windows-x64.zip` from the [latest release](https://github.com/20112153/20112153-Software-Development-Tools-App-Project/releases/latest). Extract the entire ZIP into a writable folder and double-click `start-app.bat` inside `Gym-Class-Manager`. Java 21 is bundled; no Java installation, Gradle or internet is required to run this edition.
 
 **From source (development):** Install JDK 21, extract the source ZIP or clone the repository, then double-click `start-app.bat` on Windows or run `bash start-app.sh` on macOS/Linux. The first Gradle build requires internet access. Alternatively, use `gradlew.bat run` or `./gradlew run`, or open the Gradle project in IntelliJ IDEA.
 

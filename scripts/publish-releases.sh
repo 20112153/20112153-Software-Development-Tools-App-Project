@@ -27,7 +27,7 @@ git pull --ff-only origin main
 
 main_sha="$(git rev-parse HEAD)"
 printf 'Publishing historical milestones for %s\n' "$repo"
-printf 'Final v1.0.0 will point to %s\n' "$main_sha"
+printf 'Historical v1.0.0 points to %s\n' "3ad1089ea3bf786858b0c7a3e6647c460ce653ae"
 printf 'Make sure the latest main CI is green before running this script.\n'
 read -r -p "Type PUBLISH to proceed (anything else cancels): " consent
 [ "$consent" = "PUBLISH" ] || die "Cancelled; no changes made."
@@ -67,7 +67,7 @@ publish_one v0.3.0 9a2cdacc3869fabcec6911480ad2aaeb28110c77 \
 publish_one v0.4.0 098c4b06639876b723b73a256aee4d9cda9afce5 \
   'v0.4.0 - Gradle and JUnit quality' \
   'Official Gradle wrapper, enhanced checks and additional error-path tests. Issue #11, PR #12.'
-publish_one v1.0.0 "$main_sha" \
+publish_one v1.0.0 3ad1089ea3bf786858b0c7a3e6647c460ce653ae \
   'v1.0.0 - Final Gym Class Manager' \
   'Fully documented Kotlin Gym Class Manager with many-to-many CRUD, JSON persistence, searching, filtering, booking reports, 50+ JUnit tests, Gradle quality checks and issue/PR history.'
 
