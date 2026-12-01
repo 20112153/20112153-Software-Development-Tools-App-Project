@@ -35,7 +35,7 @@ Automated tests prove the listed conditions on the tested code and environment; 
 - **Completed and verifiable remotely:** meaningful issues, branches and commits, PRs referencing issues, passing CI before merge, merged PRs, closed issues and deleted remote feature branches. All feature work should continue using this sequence, not direct `main` commits.
 - **Student must verify locally:** IntelliJ **Git → Fetch → Checkout main → delete previous local feature branch** and confirm latest changes remain in the IDE, as shown in the workflow slide.
 - **NOT complete:** the Excellent GitHub column explicitly requires **multiple tagged releases**. The connected GitHub App was denied permission to create tags/Releases. Follow `docs/RELEASE_MANUAL.md` from an authenticated owner account.
-- **Not confirmed:** the lecturer's required Week 8 GitHub invitation to `sdronan`; collaborator permission returned null and pending invites were not accessible.
+- **Not confirmed:** the required Week 8 GitHub invitation to `sdronan`; collaborator permission returned null and pending invites were not accessible.
 - **Gradle unknown:** all lab-work tasks must be present and working in Actions, but **individual Gradle lab handouts were not supplied**. The Notes App alone is not proof that each task was done.
 - **Submission not complete:** the source ZIP must be downloaded from GitHub, and remaining Moodle submission steps must be completed independently.
 
@@ -45,4 +45,4 @@ Use the GitHub Actions test-results and JaCoCo artifacts from the **latest succe
 
 ## Grade interpretation
 
-Five categories each carry 20%; no numeric point-to-band conversion is supplied in the brief. Functionality and JUnit have strong Excellent evidence, architecture is Good-to-Excellent, GitHub is **not currently Excellent without tagged releases**, and Gradle cannot be fully graded until lab requirements are verified. Any numerical mark is therefore only a conditional, broad estimate—not a mark awarded by the lecturer.
+Five categories each carry 20%; no numeric point-to-band conversion is supplied in the brief. Functionality and JUnit have strong Excellent evidence, architecture is Good-to-Excellent, GitHub is **not currently Excellent without tagged releases**, and Gradle cannot be fully graded until lab requirements are verified. Any numerical mark is therefore only a conditional, broad estimate—not an official assessment mark.

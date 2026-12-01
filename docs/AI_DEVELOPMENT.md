@@ -3,14 +3,14 @@
 This file describes AI involvement transparently. It is not evidence of work that has not been independently performed by the student.
 
 ## What AI assisted with
-- Interpreting the lecturer's App rubric and comparing candidate project ideas with the supplied Notes App example.
+- Interpreting the App marking rubric and comparing candidate project ideas with the supplied Notes App example.
 - Designing a small Gym Class Manager with `Member`, `ClassSession` and a many-to-many `Booking` link.
 - Drafting the Kotlin console UI, service rules, JSON storage, automated test cases, Gradle tasks and README.
 - Using the connected GitHub tools to create issues, branches, commits, linked pull requests and merges.
 - Reviewing failed-move behavior, malformed JSON, ID continuity after deletions, invalid user input and test coverage.
 
 ## How output was verified
-- The lecturer-supplied Notes App structure and the rubric were examined as source references.
+- The supplied course Notes App structure and the rubric were examined as source references.
 - The first version was compiled with a Kotlin compiler and exercised with a console smoke test.
 - A separate local audit previously exercised randomized service and console inputs; see the project QA report, which is **not part of the committed JUnit suite**.
 - Every development PR was built and tested by GitHub Actions before merging.
@@ -24,7 +24,7 @@ This file describes AI involvement transparently. It is not evidence of work tha
 - Demonstrate why code from AI must be reviewed and tested rather than assumed correct.
 
 ## Honest limits
-AI-assisted work does not imply that the student wrote or manually verified every line. The student is responsible for understanding and explaining the final submission and checking any lecturer-specific lab requirements not in the supplied brief.
+AI-assisted work does not imply that the student wrote or manually verified every line. The student is responsible for understanding and explaining the final submission and checking any course-specific lab requirements not in the supplied brief.
 
 ## GitHub permission boundary discovered during review
 
@@ -32,7 +32,7 @@ Automated GitHub Release publication returned HTTP 403 and annotated tag push wa
 
 ## Independent evidence review (15 November 2026)
 
-Downloaded the passing GitHub Actions JUnit/JaCoCo artifacts rather than relying only on the green job badge: 39 passing tests, 87% instruction coverage, 73% branch coverage before this audit. Added deeper validation/regression tests and an end-to-end Gradle console smoke task in a separate traceable issue/PR. Original lab handouts remain unavailable, so do not present the overall Gradle rubric as independently certified. No GitHub release tags or confirmed lecturer collaborator permission were observed during the audit.
+Downloaded the passing GitHub Actions JUnit/JaCoCo artifacts rather than relying only on the green job badge: 39 passing tests, 87% instruction coverage, 73% branch coverage before this audit. Added deeper validation/regression tests and an end-to-end Gradle console smoke task in a separate traceable issue/PR. Original lab handouts remain unavailable, so do not present the overall Gradle rubric as independently certified. No GitHub release tags or confirmed collaborator permission for `sdronan` were observed during the audit.
 
 ## Submission packaging note
 

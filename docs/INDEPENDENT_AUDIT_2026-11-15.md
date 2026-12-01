@@ -4,7 +4,7 @@
 
 1. Original **App – Some Guidance** and **App – Submitting your Work** screenshots, including the 20%-per-category rubric and the warning about failing without GitHub workflow.
 2. The **GitHub Workflow** screenshot: Issue → Branch → Pull Request → Merge → Close issue → Delete Branch, followed by local IntelliJ Fetch/Checkout/cleanup instructions.
-3. The actual lecturer-supplied **notes-app-4.0.zip** Gradle and Kotlin source tree.
+3. The actual course-supplied **notes-app-4.0.zip** Gradle and Kotlin source tree.
 4. The live private GitHub repository, current main source files, Actions runs and downloadable JUnit and JaCoCo artifacts.
 
 ## Live verification before this audit iteration
@@ -25,7 +25,7 @@
 
 **Architecture and developer experience (20%):** Data models, service, persistence and UI are separate. Most rules are centralized in `GymService`. A single JSON file avoids unnecessary DB complexity. The relatively long `GymConsole.kt` could be split in future, but splitting it purely for file count would add unnecessary complexity. Avoid claiming zero duplication or perfect architecture.
 
-**GitHub (20%):** Issues, branches, meaningful commits, PRs referencing issues, green checks and remote branch cleanup are visible. Versioned releases are **NOT yet done**; they require the repository owner's authenticated Git account (see `docs/RELEASE_MANUAL.md`). Most iterations occurred in a short time window and should not be presented as weeks of historical development. The lecturer invitation remains unconfirmed.
+**GitHub (20%):** Issues, branches, meaningful commits, PRs referencing issues, green checks and remote branch cleanup are visible. Versioned releases are **NOT yet done**; they require the repository owner's authenticated Git account (see `docs/RELEASE_MANUAL.md`). Most iterations occurred in a short time window and should not be presented as weeks of historical development. The required repository invitation remains unconfirmed.
 
 **Gradle (20%):** Official Gradle wrapper, Kotlin/JUnit setup, GitHub Actions, custom verification tasks and JaCoCo checks. The audit adds `verifyConsoleSmoke` which runs the program end-to-end. *The screenshot requires all actual Gradle lab work*, but those lab instructions were not supplied; this part cannot be certified.
 
@@ -33,7 +33,7 @@
 
 ## Original reference versus implementation
 
-The lecturer's Notes App reference has Kotlin `2.3.21`, Gradle wrapper `9.3.0`, JDK toolchain `25`, logging dependencies and Jackson JSON/XML persistence. Our application shares the source layering, Kotlin version and wrapper version, but uses JDK `21` and **Gson JSON only** to reduce dependencies. None of the rubric screenshots explicitly mandates Java 25, Jackson, XML, or those logging libraries. Verify with the actual Gradle lab handouts before deciding whether adaptations are acceptable.
+The course Notes App reference has Kotlin `2.3.21`, Gradle wrapper `9.3.0`, JDK toolchain `25`, logging dependencies and Jackson JSON/XML persistence. Our application shares the source layering, Kotlin version and wrapper version, but uses JDK `21` and **Gson JSON only** to reduce dependencies. None of the rubric screenshots explicitly mandates Java 25, Jackson, XML, or those logging libraries. Verify with the actual Gradle lab handouts before deciding whether adaptations are acceptable.
 
 ## User actions required
 
@@ -66,4 +66,4 @@ The post-merge build on `main` (commit `2ebc8e72088971918785cf66487fc19eca3afe18
 | Gradle quality gate | >=80% instruction; >=70% branches |
 | App console smoke task | **Passed as part of Gradle check** |
 
-GitHub additionally showed all **10 implementation/QA feature issues closed**, their **10 associated PRs merged** and only the `main` remote branch remaining at that checkpoint. Tags, Releases and lecturer access remain unconfirmed/missing as specified above. Individual Gradle lab sheets are still unavailable; a complete compliance guarantee would be unfounded.
+GitHub additionally showed all **10 implementation/QA feature issues closed**, their **10 associated PRs merged** and only the `main` remote branch remaining at that checkpoint. Tags, Releases and access for `sdronan` remain unconfirmed/missing as specified above. Individual Gradle lab sheets are still unavailable; a complete compliance guarantee would be unfounded.
