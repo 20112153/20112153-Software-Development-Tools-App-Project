@@ -39,6 +39,7 @@ def main():
 
         output = launch(["1", "6", "4", "0", "1", "1", "Portable User", "0", "0"])
         for expected in ["Demonstration data loaded: 8 members, 5 classes, 15 bookings.",
+                         "Gym Class Manager / Home", "8 members | 5 classes | 15 bookings", "0. Back to Home",
                          "#1: Yoga - 4/4 booked, 0 free", "Member #9 added.", "Data saved."]:
             assert expected in output, output
         save = app / "data/gym-data.json"

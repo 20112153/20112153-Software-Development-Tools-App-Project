@@ -8,7 +8,7 @@ A Kotlin console application for managing gym members, classes and bookings, dev
 
 **From source (development):** Install JDK 21, extract the source ZIP or clone the repository, then double-click `start-app.bat` on Windows or run `bash start-app.sh` on macOS/Linux. The first Gradle build requires internet access. Alternatively, use `gradlew.bat run` or `./gradlew run`, or open the Gradle project in IntelliJ IDEA.
 
-On first launch choose **1** for demonstration data or **2** to start empty. Select numbered menu options and press Enter; select **0** from the main menu to exit.
+On first launch choose **1** for demonstration data or **2** to start empty. Select numbered menu options and press Enter. Member and class choices show names, IDs and available spaces. Use **0** to return to the previous menu, or type `:back` at an input prompt to cancel the current action. Select **0** from Home to save and exit.
 
 Existing saved data loads automatically from `data/gym-data.json`. To start fresh, close the app and move that file to a separate backup location before reopening.
 
