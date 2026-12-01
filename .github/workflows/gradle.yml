@@ -74,3 +74,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Verify Windows launcher and persisted state
         run: python scripts/verify-console-runtime.py --launcher-only
+      - name: Build self-contained Windows application
+        run: |
+          .\gradlew.bat --no-daemon installDist
+          python scripts/package-portable-windows.py
+      - name: Verify extracted portable app without host Java
+        run: python scripts/verify-portable-windows.py
+      - name: Upload tested Windows portable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-portable-app
+          path: |
+            build/portable/gym-class-manager-windows-x64.zip
+            build/portable/SHA256SUMS.txt
+            build/portable/SOURCE_COMMIT.txt
+          if-no-files-found: error
+          retention-days: 90
