@@ -39,8 +39,18 @@ class GymConsole(
         }
         try {
         while (true) {
-            output("")
-            output("1. Members  2. Classes  3. Bookings  4. Save  5. Load  6. Search / Reports  0. Exit")
+            val state = gym.snapshot()
+            menu(
+                "Home",
+                "${state.members.size} members | ${state.classes.size} classes | ${state.bookings.size} bookings",
+                "1. Manage members",
+                "2. Manage classes",
+                "3. Manage bookings",
+                "4. Save changes now",
+                "5. Reload last save (discard unsaved changes)",
+                "6. Search / Reports",
+                "0. Save and exit"
+            )
             when (ask("Select: ") ?: return) {
                 "1" -> membersMenu()
                 "2" -> classesMenu()
@@ -115,12 +125,17 @@ class GymConsole(
 
     private fun searchReportsMenu() {
         while (true) {
-            output("")
-            output("Search / Reports: 1. Find member  2. Find class  3. Available classes")
-            output("4. Class booking totals  5. Member booking counts  0. Back")
+            menu("Search / Reports",
+                "1. Find members by name",
+                "2. Find classes by name",
+                "3. Classes with available spaces",
+                "4. Class booking totals (occupancy)",
+                "5. Member booking counts",
+                "0. Back to Home"
+            )
             when (ask("Select: ") ?: return) {
                 "1" -> {
-                    val term = ask("Member name contains: ") ?: return
+                    val term = askField("Member name contains: ") ?: continue
                     safely {
                         val results = gym.searchMembers(term)
                         if (results.isEmpty()) output("No matching members.")
@@ -128,7 +143,7 @@ class GymConsole(
                     }
                 }
                 "2" -> {
-                    val term = ask("Class name contains: ") ?: return
+                    val term = askField("Class name contains: ") ?: continue
                     safely {
                         val results = gym.searchClasses(term)
                         if (results.isEmpty()) output("No matching classes.")
@@ -160,8 +175,13 @@ class GymConsole(
 
     private fun membersMenu() {
         while (true) {
-            output("")
-            output("Members: 1. Add  2. List  3. Update  4. Delete  0. Back")
+            menu("Members:",
+                "1. Add a member",
+                "2. View all members",
+                "3. Edit member name",
+                "4. Delete a member",
+                "0. Back to Home"
+            )
             when (ask("Select: ") ?: return) {
                 "1" -> addMember()
                 "2" -> listMembers()
@@ -175,8 +195,13 @@ class GymConsole(
 
     private fun classesMenu() {
         while (true) {
-            output("")
-            output("Classes: 1. Add  2. List  3. Update  4. Delete  0. Back")
+            menu("Classes:",
+                "1. Add a class",
+                "2. View all classes and spaces",
+                "3. Edit class name and capacity",
+                "4. Delete a class",
+                "0. Back to Home"
+            )
             when (ask("Select: ") ?: return) {
                 "1" -> addClass()
                 "2" -> listClasses()
@@ -190,8 +215,13 @@ class GymConsole(
 
     private fun bookingsMenu() {
         while (true) {
-            output("")
-            output("Bookings: 1. Book class  2. List bookings  3. Cancel booking  4. Move booking  0. Back")
+            menu("Bookings:",
+                "1. Book a member into a class",
+                "2. View all bookings",
+                "3. Cancel a booking",
+                "4. Move a booking to another class",
+                "0. Back to Home"
+            )
             when (ask("Select: ") ?: return) {
                 "1" -> createBooking()
                 "2" -> listBookings()
@@ -204,7 +234,7 @@ class GymConsole(
     }
 
     private fun addMember() {
-        val name = ask("Member name: ") ?: return
+        val name = askField("Member name: ") ?: return
         safely {
             val member = gym.addMember(name)
             output("Member #${member.id} added.")
@@ -214,12 +244,12 @@ class GymConsole(
     private fun listMembers() {
         val members = gym.listMembers()
         if (members.isEmpty()) output("No members found.")
-        else members.forEach { output("#${it.id}: ${it.name}") }
+        else members.forEach { output("#${it.id}: ${it.name} (${gym.bookingsForMember(it.id).size} bookings)") }
     }
 
     private fun updateMember() {
-        val id = positiveInt("Member ID: ") ?: return
-        val name = ask("New name: ") ?: return
+        val id = chooseMember() ?: return
+        val name = askField("New name for ${memberLabel(id)}: ") ?: return
         safely {
             if (gym.updateMember(id, name)) output("Member updated.")
             else output("Member not found.")
@@ -227,8 +257,9 @@ class GymConsole(
     }
 
     private fun deleteMember() {
-        val id = positiveInt("Member ID: ") ?: return
-        if (ask("Delete member and their bookings? (y/N): ")?.lowercase() != "y") {
+        val id = chooseMember() ?: return
+        output("Delete ${memberLabel(id)} and ${gym.bookingsForMember(id).size} associated booking(s)?")
+        if (askField("Confirm deletion (y/N): ")?.lowercase() != "y") {
             output("Deletion cancelled.")
             return
         }
@@ -237,7 +268,7 @@ class GymConsole(
     }
 
     private fun addClass() {
-        val name = ask("Class name: ") ?: return
+        val name = askField("Class name: ") ?: return
         val capacity = positiveInt("Capacity: ") ?: return
         safely {
             val session = gym.addClass(name, capacity)
@@ -245,18 +276,20 @@ class GymConsole(
         }
     }
 
-    private fun listClasses() {
-        val classes = gym.listClasses()
+    private fun listClasses(memberId: Int? = null) {
+        val classes = gym.classBookingSummary()
+        val bookedByMember = gym.bookingsForMember(memberId ?: 0).map { it.classId }.toSet()
         if (classes.isEmpty()) output("No classes found.")
         else classes.forEach { session ->
-            val booked = gym.bookingsForClass(session.id).size
-            output("#${session.id}: ${session.name} (${booked}/${session.capacity} booked)")
+            val availability = if (session.remaining == 0) "FULL" else "${session.remaining} free"
+            val existing = if (session.classId in bookedByMember) " | Already booked" else ""
+            output("#${session.classId}: ${session.name} (${session.booked}/${session.capacity} booked) | $availability$existing")
         }
     }
 
     private fun updateClass() {
-        val id = positiveInt("Class ID: ") ?: return
-        val name = ask("New class name: ") ?: return
+        val id = chooseClass() ?: return
+        val name = askField("New name for ${classLabel(id)}: ") ?: return
         val capacity = positiveInt("New capacity: ") ?: return
         safely {
             if (gym.updateClass(id, name, capacity)) output("Class updated.")
@@ -265,8 +298,9 @@ class GymConsole(
     }
 
     private fun deleteClass() {
-        val id = positiveInt("Class ID: ") ?: return
-        if (ask("Delete class and its bookings? (y/N): ")?.lowercase() != "y") {
+        val id = chooseClass() ?: return
+        output("Delete ${classLabel(id)} and ${gym.bookingsForClass(id).size} associated booking(s)?")
+        if (askField("Confirm deletion (y/N): ")?.lowercase() != "y") {
             output("Deletion cancelled.")
             return
         }
@@ -275,8 +309,9 @@ class GymConsole(
     }
 
     private fun createBooking() {
-        val memberId = positiveInt("Member ID: ") ?: return
-        val classId = positiveInt("Class ID: ") ?: return
+        val memberId = chooseMember() ?: return
+        output("Booking for ${memberLabel(memberId)}")
+        val classId = chooseClass(memberId) ?: return
         when (gym.bookClass(memberId, classId)) {
             BookingResult.CREATED -> output("Booking created.")
             BookingResult.MEMBER_NOT_FOUND -> output("Member not found.")
@@ -287,9 +322,12 @@ class GymConsole(
     }
 
     private fun moveBooking() {
-        val memberId = positiveInt("Member ID: ") ?: return
+        val memberId = chooseMember() ?: return
+        output("Current bookings for ${memberLabel(memberId)}:")
+        listBookings(memberId)
         val oldClassId = positiveInt("Current class ID: ") ?: return
-        val newClassId = positiveInt("New class ID: ") ?: return
+        output("Move to which class?")
+        val newClassId = chooseClass(memberId, "New class ID: ") ?: return
         when (gym.rescheduleBooking(memberId, oldClassId, newClassId)) {
             RescheduleResult.MOVED -> output("Booking moved to the new class.")
             RescheduleResult.UNCHANGED -> output("Booking is already in that class.")
@@ -301,27 +339,65 @@ class GymConsole(
         }
     }
 
-    private fun listBookings() {
-        val entries = gym.listClasses().flatMap { session ->
-            gym.bookingsForClass(session.id).map { booking ->
-                "Member #${booking.memberId} -> Class #${session.id} (${session.name})"
-            }
+    private fun listBookings(memberId: Int? = null) {
+        val bookings = if (memberId == null) gym.snapshot().bookings else gym.bookingsForMember(memberId)
+        val memberNames = gym.listMembers().associate { it.id to it.name }
+        val classNames = gym.listClasses().associate { it.id to it.name }
+        if (bookings.isEmpty()) output("No bookings found.")
+        else bookings.forEach { booking ->
+            output("Member #${booking.memberId} -> Class #${booking.classId} (${classNames.getValue(booking.classId)}) | ${memberNames.getValue(booking.memberId)}")
         }
-        if (entries.isEmpty()) output("No bookings found.")
-        else entries.forEach(output)
     }
 
     private fun cancelBooking() {
-        val memberId = positiveInt("Member ID: ") ?: return
-        val classId = positiveInt("Class ID: ") ?: return
+        val memberId = chooseMember() ?: return
+        output("Current bookings for ${memberLabel(memberId)}:")
+        listBookings(memberId)
+        val classId = positiveInt("Class ID to cancel: ") ?: return
         if (gym.cancelBooking(memberId, classId)) output("Booking cancelled.")
         else output("Booking not found.")
     }
 
+    private fun menu(title: String, vararg options: String) {
+        output("")
+        output("========================================")
+        output("Gym Class Manager / $title")
+        output("----------------------------------------")
+        options.forEach(output)
+        output("========================================")
+    }
+
+    private fun memberLabel(id: Int): String =
+        gym.listMembers().find { it.id == id }?.let { "${it.name} (#$id)" } ?: "member #$id"
+
+    private fun classLabel(id: Int): String =
+        gym.listClasses().find { it.id == id }?.let { "${it.name} (#$id)" } ?: "class #$id"
+
+    private fun chooseMember(): Int? {
+        output("Members (enter the ID beside the name):")
+        listMembers()
+        return positiveInt("Member ID: ")
+    }
+
+    private fun chooseClass(memberId: Int? = null, prompt: String = "Class ID: "): Int? {
+        output("Classes (enter the ID beside the name):")
+        listClasses(memberId)
+        return positiveInt(prompt)
+    }
+
     private fun ask(prompt: String): String? = input(prompt)?.trim()
 
+    private fun askField(prompt: String): String? {
+        val answer = ask("${prompt.trimEnd()} (or :back) ")
+        if (answer.equals(":back", ignoreCase = true)) {
+            output("Action cancelled.")
+            return null
+        }
+        return answer
+    }
+
     private fun positiveInt(prompt: String): Int? {
-        val text = ask(prompt) ?: return null
+        val text = askField(prompt) ?: return null
         val number = text.toIntOrNull()
         if (number == null || number <= 0) {
             output("Please enter a positive whole number.")
