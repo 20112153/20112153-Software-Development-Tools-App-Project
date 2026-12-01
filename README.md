@@ -4,19 +4,13 @@ A Kotlin console application for managing gym members, classes and bookings, dev
 
 ## Running the application
 
-**Requirements:** JDK 21 and an internet connection for the first build. Gradle is included through the wrapper.
+**Windows x64 (recommended):** Download the `windows-portable-app` artifact from the latest successful [main GitHub Actions build](https://github.com/20112153/20112153-Software-Development-Tools-App-Project/actions/workflows/gradle.yml?query=branch%3Amain). Extract the artifact and then the contained `gym-class-manager-windows-x64.zip` completely into a writable folder. Double-click `start-app.bat` inside `Gym-Class-Manager`. Java 21 is bundled; no Java installation, Gradle or internet is required to run this edition.
 
-1. Clone the repository or extract its source ZIP.
-2. Start the application:
-   - **Windows:** double-click `start-app.bat`.
-   - **macOS/Linux:** open a terminal in the project folder and run `bash start-app.sh`.
-3. The launcher displays build progress before opening the menu. The first build requires downloading dependencies.
-4. On first launch, choose **1** to load demonstration data or **2** to start empty.
-5. Select a numbered menu option and press Enter. Select **0** from the main menu to exit.
+**From source (development):** Install JDK 21, extract the source ZIP or clone the repository, then double-click `start-app.bat` on Windows or run `bash start-app.sh` on macOS/Linux. The first Gradle build requires internet access. Alternatively, use `gradlew.bat run` or `./gradlew run`, or open the Gradle project in IntelliJ IDEA.
 
-Existing saved data loads automatically. To start fresh, close the app and move `data/gym-data.json` to a separate backup location before reopening it.
+On first launch choose **1** for demonstration data or **2** to start empty. Select numbered menu options and press Enter; select **0** from the main menu to exit.
 
-Alternatively, run `gradlew.bat run` on Windows or `./gradlew run` on macOS/Linux. The project can also be opened in IntelliJ IDEA as a Gradle project using JDK 21.
+Existing saved data loads automatically from `data/gym-data.json`. To start fresh, close the app and move that file to a separate backup location before reopening.
 
 ## Features
 
