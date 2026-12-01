@@ -131,6 +131,15 @@ def verify_app():
         assert save.read_bytes() == corrupt
         print("PASS: invalid startup save is preserved exactly.")
 
+        valid = json.dumps(second)
+        for malformed in (valid.replace('"members":', 'members:'),
+                          "/* comment */" + valid, valid + " {}"):
+            save.write_text(malformed, encoding="utf-8")
+            output = run([LAUNCHER], folder, ["0"])
+            expect(output, "Could not load saved data", "Data file was not changed.")
+            assert save.read_text(encoding="utf-8") == malformed
+        print("PASS: nonstandard JSON syntax is rejected without rewriting the file.")
+
     with tempfile.TemporaryDirectory(prefix="gym-save-error-") as directory:
         folder = Path(directory)
         (folder / "data").write_text("not a directory")

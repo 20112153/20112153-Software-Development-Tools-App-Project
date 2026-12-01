@@ -38,4 +38,25 @@ class InvalidJsonRegressionTest {
             assertEquals(before, service.snapshot(), "Failed import must leave the old state unchanged")
         }
     }
+
+    @Test fun `nonstandard JSON syntax is rejected without modifying state or file`() {
+        val file = folder.resolve("strict.json")
+        val gym = GymService().apply { addMember("Keep") }
+        val before = gym.snapshot()
+        val valid = """{"members":[{"id":1,"name":"Alex"}],"classes":[],"bookings":[],"nextMemberId":2,"nextClassId":1,"formatVersion":1}"""
+        val malformed = listOf(
+            valid.replace("\"members\":", "members:"),
+            valid.replace("\"Alex\"", "'Alex'"),
+            "/* comment */" + valid,
+            valid + " {}",
+            valid.replace("\"formatVersion\":1}", "\"formatVersion\":1,}"),
+            ""
+        )
+        for (bad in malformed) {
+            Files.writeString(file, bad)
+            assertFails("Nonstandard JSON should fail: $bad") { GymFileStore().load(file, gym) }
+            assertEquals(before, gym.snapshot())
+            assertEquals(bad, Files.readString(file))
+        }
+    }
 }

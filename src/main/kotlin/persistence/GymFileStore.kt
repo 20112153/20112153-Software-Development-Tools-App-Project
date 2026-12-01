@@ -3,7 +3,8 @@ package persistence
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.google.gson.JsonParser
+import com.google.gson.JsonElement
+import com.google.gson.Strictness
 import model.Booking
 import model.ClassSession
 import model.Member
@@ -17,7 +18,7 @@ import java.nio.file.StandardCopyOption.REPLACE_EXISTING
 
 /** Saves and loads a complete gym snapshot as readable JSON. */
 class GymFileStore {
-    private val gson = GsonBuilder().setPrettyPrinting().create()
+    private val gson = GsonBuilder().setStrictness(Strictness.STRICT).setPrettyPrinting().create()
 
     fun save(path: Path, gym: GymService) {
         val destination = path.toAbsolutePath()
@@ -36,8 +37,8 @@ class GymFileStore {
     }
 
     fun load(path: Path, gym: GymService) {
-        val element = JsonParser.parseString(Files.readString(path))
-        require(element.isJsonObject) { "JSON must contain an object." }
+        val element = gson.fromJson(Files.readString(path), JsonElement::class.java)
+        require(element != null && element.isJsonObject) { "JSON must contain an object." }
         val root = element.asJsonObject
         val snapshot = GymSnapshot(
             members = array(root, "members").map { item ->
