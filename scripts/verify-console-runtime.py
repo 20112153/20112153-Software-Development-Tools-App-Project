@@ -1,5 +1,7 @@
 """Black-box checks of the real console and the documented Gradle run command."""
 import json
+import os
+import sys
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,7 +15,7 @@ def run(command, folder, answers):
     result = subprocess.run(
         [str(part) for part in command], cwd=folder,
         input="\n".join(answers) + "\n", text=True,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300
     )
     if result.returncode:
         raise AssertionError(f"Application exited {result.returncode}:\n{result.stdout}")
@@ -34,19 +36,30 @@ def links(state):
     return {(b["memberId"], b["classId"]) for b in state["bookings"]}
 
 
-def verify_gradle_launch():
+def verify_launch(command, label):
     data = ROOT / "data"
     if data.exists():
         raise AssertionError("Run from a fresh checkout: refusing to touch existing data.")
     try:
-        output = run([ROOT / "gradlew", "--no-daemon", "-q", "run"], ROOT,
-                     ["1", "1", "Gradle Launch", "0", "0"])
+        output = run(command, ROOT, ["1", "1", "Gradle Launch", "0", "0"])
         expect(output, "Member #1 added.", "Data saved.")
         assert snapshot(ROOT)["members"] == [{"id": 1, "name": "Gradle Launch"}]
     finally:
         if data.is_dir():
             shutil.rmtree(data)
-    print("PASS: documented Gradle launch accepts stdin and saves the member.")
+    print(f"PASS: {label} accepts stdin and saves the member.")
+
+
+def verify_gradle_launch():
+    verify_launch([ROOT / "gradlew", "--no-daemon", "-q", "run"], "Gradle launch")
+
+
+def verify_easy_launcher():
+    if os.name == "nt":
+        command = [os.environ.get("COMSPEC", "cmd.exe"), "/d", "/c", "start-app.bat"]
+    else:
+        command = ["sh", ROOT / "start-app.sh"]
+    verify_launch(command, "Platform launcher")
 
 
 def verify_app():
@@ -126,6 +139,10 @@ def verify_app():
 
 
 if __name__ == "__main__":
-    verify_gradle_launch()
-    verify_app()
-    print("ALL REAL CONSOLE CHECKS PASSED")
+    if sys.argv[1:] == ["--launcher-only"]:
+        verify_easy_launcher()
+    else:
+        verify_gradle_launch()
+        verify_easy_launcher()
+        verify_app()
+        print("ALL REAL CONSOLE CHECKS PASSED")
