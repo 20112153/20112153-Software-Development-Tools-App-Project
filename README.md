@@ -10,8 +10,9 @@ A Kotlin console application for managing gym members, classes and bookings, dev
 2. Start the application:
    - **Windows:** double-click `start-app.bat`.
    - **macOS/Linux:** open a terminal in the project folder and run `bash start-app.sh`.
-3. On first launch, choose **1** to load demonstration data or **2** to start empty.
-4. Select a numbered menu option and press Enter. Select **0** from the main menu to exit.
+3. The launcher displays build progress before opening the menu. The first build requires downloading dependencies.
+4. On first launch, choose **1** to load demonstration data or **2** to start empty.
+5. Select a numbered menu option and press Enter. Select **0** from the main menu to exit.
 
 Existing saved data loads automatically. To start fresh, close the app and move `data/gym-data.json` to a separate backup location before reopening it.
 
