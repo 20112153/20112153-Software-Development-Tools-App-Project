@@ -1,6 +1,7 @@
 package ui
 
 import service.BookingResult
+import service.DemoData
 import service.GymService
 import service.RescheduleResult
 import persistence.GymFileStore
@@ -33,6 +34,8 @@ class GymConsole(
                 output("Data file was not changed. Fix it before starting again.")
                 return
             }
+        } else if (dataFile != null && !chooseInitialData()) {
+            return
         }
         try {
         while (true) {
@@ -54,6 +57,26 @@ class GymConsole(
         }
         } finally {
             if (dataFile != null && autoSaveEnabled) saveData()
+        }
+    }
+
+    /** Only offered when no saved file exists; cancelling does not create a file. */
+    private fun chooseInitialData(): Boolean {
+        output("Welcome! Choose how to start:")
+        output("1. Start with demonstration data")
+        output("2. Start with an empty application")
+        output("0. Exit")
+        while (true) {
+            when (ask("Select: ")) {
+                "1" -> {
+                    gym.restore(DemoData.snapshot())
+                    output("Demonstration data loaded: 8 members, 5 classes, 15 bookings.")
+                    return true
+                }
+                "2" -> return true
+                "0", null -> return false
+                else -> output("Invalid option. Please choose 1, 2 or 0.")
+            }
         }
     }
 

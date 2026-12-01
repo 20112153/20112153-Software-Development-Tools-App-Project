@@ -26,7 +26,7 @@ class PersistenceConsoleTest {
     @Test fun `exit autosaves and restart autoloads`() {
         val path = dir.resolve("save").resolve("gym.json")
         val first = GymService()
-        val result = run(path, first, "1", "1", "Alex", "0", "2", "1", "Yoga", "1", "0", "3", "1", "1", "1", "0", "0")
+        val result = run(path, first, "2", "1", "1", "Alex", "0", "2", "1", "Yoga", "1", "0", "3", "1", "1", "1", "0", "0")
         assertTrue(result.contains("Data saved."))
         val second = GymService()
         val messages = run(path, second, "3", "2", "0", "0")

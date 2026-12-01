@@ -10,7 +10,10 @@ A Kotlin console application for managing gym members, classes and bookings, dev
 2. Start the application:
    - **Windows:** double-click `start-app.bat`.
    - **macOS/Linux:** open a terminal in the project folder and run `bash start-app.sh`.
-3. Select a numbered menu option and press Enter. Select **0** from the main menu to exit.
+3. On first launch, choose **1** to load demonstration data or **2** to start empty.
+4. Select a numbered menu option and press Enter. Select **0** from the main menu to exit.
+
+Existing saved data loads automatically. To start fresh, close the app and move `data/gym-data.json` to a separate backup location before reopening it.
 
 Alternatively, run `gradlew.bat run` on Windows or `./gradlew run` on macOS/Linux. The project can also be opened in IntelliJ IDEA as a Gradle project using JDK 21.
 
@@ -20,6 +23,10 @@ Alternatively, run `gradlew.bat run` on Windows or `./gradlew run` on macOS/Linu
 - Booking capacity checks, duplicate prevention, safe rescheduling and deletion of related bookings.
 - Member/class searching, availability filtering and class occupancy and member booking reports.
 - Input validation and JSON persistence. Data loads at startup and saves on exit to `data/gym-data.json`.
+
+## Demonstration data
+
+The optional fictional dataset includes 8 members, 5 classes and 15 bookings. Yoga is full (4/4), Strength Training is empty (0/6), and the other classes have available places. Search for `Rowan` to find two members. Member #8 has no bookings; member #1 has several. All sample records are editable through the normal menus.
 
 ## Architecture
 
