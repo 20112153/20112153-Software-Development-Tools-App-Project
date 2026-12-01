@@ -25,6 +25,23 @@ jobs:
         run: |
           ./gradlew --no-daemon installDist
           python3 scripts/verify-console-runtime.py
+      - name: Prepare and validate project website
+        run: |
+          mkdir -p build/pages/coverage
+          cp site/index.html site/style.css build/pages/
+          cp -a build/reports/jacoco/test/html/. build/pages/coverage/
+          sed -i "s/__SOURCE_COMMIT__/$GITHUB_SHA/g; s/__RUN_ID__/$GITHUB_RUN_ID/g" build/pages/index.html
+          test -s build/pages/index.html
+          test -s build/pages/style.css
+          test -s build/pages/coverage/index.html
+          grep -F "$GITHUB_SHA" build/pages/index.html
+          grep -F 'coverage/index.html' build/pages/index.html
+          ! grep -E '__SOURCE_COMMIT__|__RUN_ID__' build/pages/index.html
+      - name: Upload project website for deployment
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/pages
       - name: Upload test coverage report
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,3 +107,21 @@ jobs:
             build/portable/SOURCE_COMMIT.txt
           if-no-files-found: error
           retention-days: 90
+
+  deploy-pages:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [build, windows-launch]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy project website
+        id: deployment
+        uses: actions/deploy-pages@v4

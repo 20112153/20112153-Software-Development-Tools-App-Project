@@ -2,6 +2,8 @@
 
 A Kotlin console application for managing gym members, classes and bookings, developed for Software Development Tools.
 
+[Project website and coverage report](https://20112153.github.io/20112153-Software-Development-Tools-App-Project/)
+
 ## Running the application
 
 **Windows x64 (recommended):** Download `gym-class-manager-windows-x64.zip` from the [latest release](https://github.com/20112153/20112153-Software-Development-Tools-App-Project/releases/latest). Extract the entire ZIP into a writable folder and double-click `start-app.bat` inside `Gym-Class-Manager`. Java 21 is bundled; no Java installation, Gradle or internet is required to run this edition.

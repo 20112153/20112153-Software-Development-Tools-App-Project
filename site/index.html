@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gym Class Manager: a Kotlin console application for members, classes and bookings.">
+  <title>Gym Class Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="shell">
+    <span class="eyebrow">Software Development Tools</span>
+    <a href="https://github.com/20112153/20112153-Software-Development-Tools-App-Project">Source repository</a>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Kotlin · JVM · Console application</p>
+      <h1>Gym Class<br>Manager</h1>
+      <p class="intro">Manage gym members, classes and bookings in a simple, guided console. Includes optional demonstration records, capacity checks and persistent JSON storage.</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/20112153/20112153-Software-Development-Tools-App-Project/releases/latest/download/gym-class-manager-windows-x64.zip">Download for Windows x64</a>
+        <a class="secondary" href="coverage/index.html">View test coverage</a>
+      </div>
+      <p class="small">Portable release · Java runtime included · No local Gradle build required</p>
+    </section>
+    <section aria-labelledby="start">
+      <h2 id="start">Get started</h2>
+      <ol class="steps">
+        <li>Extract the entire portable ZIP into a writable folder.</li>
+        <li>Open <code>Gym-Class-Manager</code> and double-click <code>start-app.bat</code>.</li>
+        <li>Choose demonstration data or an empty application. Use numbered menus to manage records.</li>
+      </ol>
+      <p>For source development, use JDK 21 and the included Gradle wrapper. See the <a href="https://github.com/20112153/20112153-Software-Development-Tools-App-Project#running-the-application">repository README</a> for instructions.</p>
+    </section>
+    <section aria-labelledby="features">
+      <h2 id="features">Features</h2>
+      <div class="cards">
+        <article><h3>Manage records</h3><p>Create, view, edit and delete members, classes and many-to-many bookings.</p></article>
+        <article><h3>Booking rules</h3><p>Prevent duplicates and overbooking, move bookings safely and remove related bookings on deletion.</p></article>
+        <article><h3>Search and reports</h3><p>Find members and classes, filter available sessions and view booking totals.</p></article>
+        <article><h3>Save and resume</h3><p>JSON persistence with validation and protection against malformed save files.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="quality">
+      <h2 id="quality">Testing and verification</h2>
+      <p>The project uses JUnit, JaCoCo and Gradle quality checks. The coverage report below is generated from the same successful main-branch build as this site.</p>
+      <div class="actions"><a class="secondary" href="coverage/index.html">JaCoCo coverage report</a><a href="https://github.com/20112153/20112153-Software-Development-Tools-App-Project/actions/runs/__RUN_ID__">Build results</a></div>
+      <p class="small revision">Source revision: <a href="https://github.com/20112153/20112153-Software-Development-Tools-App-Project/commit/__SOURCE_COMMIT__"><code>__SOURCE_COMMIT__</code></a></p>
+    </section>
+  </main>
+  <footer class="shell">Gym Class Manager · <a href="https://github.com/20112153/20112153-Software-Development-Tools-App-Project/releases">Release history</a></footer>
+</body>
+</html>
